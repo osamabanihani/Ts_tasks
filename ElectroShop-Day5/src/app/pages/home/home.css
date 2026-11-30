@@ -1,0 +1,17 @@
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: #f5f5f5;
+}
+
+h1 {
+  font-size: 45px;
+}
+
+h2 {
+  color: orange;
+}
+
+.btn {
+  margin: 10px;
+}
