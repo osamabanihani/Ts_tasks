@@ -1,0 +1,45 @@
+@if (product) {
+
+  <div class="details">
+
+    <img [src]="product.image" [alt]="product.name">
+
+    <h1>{{ product.name }}</h1>
+
+    <p>{{ product.description }}</p>
+
+    <p>Category: {{ product.category }}</p>
+
+    <p class="price">
+      Price: {{ product.price }} JD
+    </p>
+
+    @if (product.isAvailable) {
+      <p class="available">Available</p>
+    } @else {
+      <p class="unavailable">Out of Stock</p>
+    }
+
+    <p>Discount: {{ product.discount }}%</p>
+
+    <a class="btn" routerLink="/products">
+      Back to Products
+    </a>
+
+  </div>
+
+} @else {
+
+  <div class="details">
+
+    <h1>Product Not Found</h1>
+
+    <p>This product does not exist.</p>
+
+    <a class="btn" routerLink="/products">
+      Back to Products
+    </a>
+
+  </div>
+
+}
