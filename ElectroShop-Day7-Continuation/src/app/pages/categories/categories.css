@@ -1,0 +1,4 @@
+.category-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 20px; }
+.category-list button { border: 0; }
+.category-list .selected { background: orange; }
+.message { text-align: center; }

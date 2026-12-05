@@ -1,0 +1,4 @@
+nav { display: flex; justify-content: space-between; align-items: center; background: #222; color: white; padding: 15px 30px; flex-wrap: wrap; }
+.links { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: white; text-decoration: none; padding: 10px; }
+nav .active { background: orange; border-radius: 5px; }

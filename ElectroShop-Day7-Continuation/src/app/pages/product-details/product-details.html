@@ -1,0 +1,19 @@
+@if (product; as item) {
+  <div class="details">
+    <img [src]="item.image" [alt]="item.name">
+    <h1>{{ item.name | titlecase }}</h1>
+    <p>Product ID: {{ item.id }}</p>
+    <p>{{ item.description | slice:0:200 }}</p>
+    @if (item.description.length > 200) { <p>{{ item.description | slice:200 }}</p> }
+    <p>Category: {{ item.category | titlecase }}</p>
+    <p>Original Price: {{ item.price | currency:'JOD':'code':'1.2-2' }}</p>
+    <p>Discount: {{ item.discount / 100 | percent }}</p>
+    <p>Amount Saved: {{ item.price * item.discount / 100 | number:'1.2-2' }} JOD</p>
+    <p class="price">Final Price: {{ calculateFinalPrice(item) | currency:'JOD':'code':'1.2-2' }}</p>
+    @if (item.isAvailable) { <p class="available">Available</p> }
+    @else { <p class="unavailable">Out of Stock</p> }
+    <a class="btn" routerLink="/products">Back to Products</a>
+  </div>
+} @else {
+  <div class="details"><h1>Product Not Found</h1><p>This product does not exist.</p><a class="btn" routerLink="/products">Back to Products</a></div>
+}

@@ -1,0 +1,30 @@
+<h1>Categories</h1>
+<div class="category-list">
+  @for (category of categories; track category) {
+    <button class="btn" [ngClass]="{selected: selectedCategory === category}" (click)="selectCategory(category)">
+      {{ category | titlecase }} ({{ getCategoryProducts(category).length }})
+    </button>
+  }
+</div>
+<div class="message">
+  @switch (selectedCategory) {
+    @case ('Electronics') { <p>Explore our latest electronic devices.</p> }
+    @case ('Gaming') { <p>Discover gaming products.</p> }
+    @case ('Accessories') { <p>Find accessories for your devices.</p> }
+    @case ('Home Appliances') { <p>Explore home appliances.</p> }
+    @case ('Laptops') { <p>Explore our latest laptops.</p> }
+    @case ('Smartphones') { <p>Explore our latest smartphones.</p> }
+    @default { <p>Explore products by category.</p> }
+  }
+  @if (getCategoryProducts(selectedCategory).length === 0) { <p>No products available in this category.</p> }
+</div>
+<div class="grid">
+  @for (product of getCategoryProducts(selectedCategory); track product.id) {
+    <div class="card">
+      <img [src]="product.image" [alt]="product.name">
+      <h2>{{ product.name | titlecase }}</h2>
+      <p class="price">{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+      <a class="btn" [routerLink]="['/products', product.id]">View Details</a>
+    </div>
+  }
+</div>

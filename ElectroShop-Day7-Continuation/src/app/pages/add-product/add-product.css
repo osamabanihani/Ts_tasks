@@ -1,0 +1,4 @@
+form { max-width: 500px; margin: 30px auto; padding: 25px; background: white; border: 1px solid #ddd; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
+input:not([type="checkbox"]), textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font: inherit; }
+button { border: none; font: inherit; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
