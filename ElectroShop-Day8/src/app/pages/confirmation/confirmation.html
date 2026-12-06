@@ -1,0 +1,16 @@
+<h1>Order Confirmation</h1>
+<section class="panel">
+  @if (order(); as details) {
+    <h2 class="available">Order submitted successfully!</h2>
+    <p>Order ID: {{ details.id }}</p>
+    <p>Customer Name: {{ details.customer.name }}</p>
+    <p>Delivery Address: {{ details.customer.address }}</p>
+    <h3>Ordered Products</h3>
+    @for (item of details.items; track item.product.id) {
+      <p>{{ item.product.name }} × {{ item.quantity }}</p>
+    }
+    <h2 class="price">Total Amount: {{ details.total | currency:'USD' }}</h2>
+    <p>This is a simulated order. No payment or delivery will take place.</p>
+  } @else { <p>No order has been submitted in this session.</p> }
+  <a class="btn" routerLink="/products">Continue Shopping</a>
+</section>

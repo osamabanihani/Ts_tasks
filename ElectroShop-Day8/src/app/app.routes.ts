@@ -1,0 +1,22 @@
+import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { Products } from './pages/products/products';
+import { Categories } from './pages/categories/categories';
+import { ProductDetails } from './pages/product-details/product-details';
+import { NotFound } from './pages/not-found/not-found';
+import { Cart } from './pages/cart/cart';
+import { Checkout } from './pages/checkout/checkout';
+import { Confirmation } from './pages/confirmation/confirmation';
+import { SpecialOffers } from './pages/special-offers/special-offers';
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'home', component: Home },
+  { path: 'products', component: Products },
+  { path: 'categories', component: Categories },
+  { path: 'products/:id', component: ProductDetails },
+  { path: 'cart', component: Cart },
+  { path: 'checkout', component: Checkout },
+  { path: 'confirmation', component: Confirmation },
+  { path: 'offers', component: SpecialOffers },
+  { path: '**', component: NotFound }
+];

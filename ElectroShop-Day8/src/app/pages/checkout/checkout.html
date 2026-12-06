@@ -1,0 +1,26 @@
+<h1>Checkout</h1>
+<section class="panel">
+  @if (cart.items().length === 0) {
+    <p>Your cart is empty.</p><a class="btn" routerLink="/products">Browse Products</a>
+  } @else {
+    <p class="demo-note">Demo only. Use fictional customer information, not real personal details.</p>
+    <form #orderForm="ngForm" (ngSubmit)="submitOrder(orderForm)">
+      <label for="name">Customer Name</label>
+      <input id="name" name="name" [(ngModel)]="customer.name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" [(ngModel)]="customer.email" required email>
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" [(ngModel)]="customer.phone" required>
+      <label for="address">Delivery Address</label>
+      <textarea id="address" name="address" [(ngModel)]="customer.address" required></textarea>
+      <h2>Selected Products</h2>
+      @for (item of cart.items(); track item.product.id) {
+        <p>{{ item.product.name }} × {{ item.quantity }} — {{ cart.subtotal(item) | currency:'USD' }}</p>
+      }
+      <h2 class="price">Total Price: {{ cart.total() | currency:'USD' }}</h2>
+      @if (error()) { <p class="unavailable">{{ error() }}</p> }
+      <button class="btn" type="submit" [disabled]="orderForm.invalid || submitting()">{{ submitting() ? 'Submitting...' : 'Confirm Order' }}</button>
+      <a class="btn" routerLink="/cart">Back to Cart</a>
+    </form>
+  }
+</section>

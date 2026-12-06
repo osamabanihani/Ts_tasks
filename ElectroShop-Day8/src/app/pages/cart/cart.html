@@ -1,0 +1,30 @@
+<h1>Shopping Cart</h1>
+<section class="panel">
+  @if (cart.items().length === 0) {
+    <p>Your cart is empty.</p>
+    <a class="btn" routerLink="/products">Browse Products</a>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr></thead>
+        <tbody>
+          @for (item of cart.items(); track item.product.id) {
+            <tr>
+              <td>{{ item.product.name }}</td>
+              <td>{{ cart.unitPrice(item) | currency:'USD' }}</td>
+              <td>
+                <button class="quantity" [disabled]="item.quantity <= 1" (click)="cart.changeQuantity(item.product.id, -1)">−</button>
+                {{ item.quantity }}
+                <button class="quantity" [disabled]="item.quantity >= item.product.stock" (click)="cart.changeQuantity(item.product.id, 1)">+</button>
+              </td>
+              <td>{{ cart.subtotal(item) | currency:'USD' }}</td>
+              <td><button class="btn" (click)="cart.remove(item.product.id)">Remove</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <h2 class="price">Grand Total: {{ cart.total() | currency:'USD' }}</h2>
+    <div class="actions"><a class="btn" routerLink="/products">Continue Shopping</a><a class="btn" routerLink="/checkout">Checkout</a></div>
+  }
+</section>
