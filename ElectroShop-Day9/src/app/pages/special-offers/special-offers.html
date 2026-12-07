@@ -1,0 +1,19 @@
+<h1>Special Offers</h1>
+@if (loading()) { <p class="notice">Loading offers...</p> }
+@else if (error()) { <p class="notice unavailable">{{ error() }}</p> }
+@else if (offers().length === 0) {
+  <p class="empty">No special offers available.</p>
+} @else {
+  <div class="grid">
+    @for (product of offers(); track product.id) {
+      <div class="card discounted">
+        <img [src]="product.image" [alt]="product.name">
+        <h2>{{ product.name | titlecase }}</h2>
+        <p class="offer-label">{{ product.discount / 100 | percent:'1.0-2' }} OFF</p>
+        <p>Original Price: <del>{{ product.price | currency:'USD':'symbol':'1.2-2' }}</del></p>
+        <p class="price">Final Price: {{ productService.finalPrice(product) | currency:'USD':'symbol':'1.2-2' }}</p>
+        <a class="btn" [routerLink]="['/products', product.id]">View Details</a>
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,62 @@
+<h1>Product Management</h1>
+<section class="panel management">
+  <p class="demo-note">Manage the electronics store products. API changes are simulated and reset when the app is refreshed.</p>
+  @if (message()) { <p class="available" role="status">{{ message() }}</p> }
+  @if (error()) { <p class="unavailable" role="alert">{{ error() }}</p> }
+  @if (selectedProduct(); as product) {
+    <form #editForm="ngForm" (ngSubmit)="updateProduct(editForm)" class="edit-form">
+      <h2>Update Product #{{ product.id }}</h2>
+      <fieldset [disabled]="busy()">
+        <label for="name">Product Name</label>
+        <input id="name" name="name" [(ngModel)]="product.name" required>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" [(ngModel)]="product.description" required></textarea>
+        <label for="price">Price (USD)</label>
+        <input id="price" name="price" type="number" min="0" step="0.01" [(ngModel)]="product.price" required>
+        <label for="brand">Brand</label>
+        <input id="brand" name="brand" [(ngModel)]="product.brand">
+        <label for="category">Category</label>
+        <input id="category" name="category" [(ngModel)]="product.category" required>
+        <label for="stock">Stock Quantity</label>
+        <input id="stock" name="stock" type="number" min="0" step="1" [(ngModel)]="product.stock" required>
+        <label for="discount">Discount Percentage</label>
+        <input id="discount" name="discount" type="number" min="0" max="100" step="0.01" [(ngModel)]="product.discount" required>
+        <label for="image">Product Image URL</label>
+        <input id="image" name="image" type="text" [(ngModel)]="product.image" required>
+      </fieldset>
+      <div class="form-actions">
+        <button class="btn" type="submit" [disabled]="editForm.invalid || busy()">Update Product</button>
+        <button class="btn" type="button" [disabled]="busy()" (click)="selectedProduct.set(null)">Cancel</button>
+      </div>
+    </form>
+  }
+  @if (loading()) {
+    <p>Loading products...</p>
+  } @else if (products().length === 0) {
+    <p>No products to display.</p>
+  } @else {
+    <p>Total products: {{ products().length }}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Image</th><th>ID</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+        <tbody>
+          @for (product of products(); track product.id) {
+            <tr>
+              <td><img [src]="product.image" [alt]="product.name"></td>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.brand || 'N/A' }}</td>
+              <td>{{ product.category | titlecase }}</td>
+              <td>{{ product.price | currency:'USD' }}</td>
+              <td>{{ product.stock }}</td>
+              <td class="row-actions">
+                <button class="btn" [disabled]="busy() || selectedProduct() !== null" (click)="editProduct(product.id)">Edit Product</button>
+                <button class="btn delete" [disabled]="busy() || selectedProduct() !== null" (click)="deleteProduct(product)">Delete Product</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,27 @@
+<h1>Our Electronics Products</h1>
+@if (loading()) { <p class="notice">Loading products...</p> }
+@else if (error()) { <p class="notice unavailable">{{ error() }}</p> }
+@else {
+  <div class="grid">
+    @for (product of products(); track product.id) {
+      <div class="card" [ngClass]="{'available-card': product.isAvailable, 'unavailable-card': !product.isAvailable, discounted: product.discount > 0}">
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name | uppercase }}</h3>
+        <p>{{ product.category | titlecase }} | {{ product.brand || 'Unknown brand' }}</p>
+        <p>{{ product.description | slice:0:75 }}...</p>
+        <p>Rating: {{ product.rating | number:'1.1-2' }} / 5</p>
+        @if (product.discount > 0) {
+          <p class="offer-label">{{ product.discount / 100 | percent:'1.0-2' }} OFF</p>
+          <p><del>{{ product.price | currency:'USD' }}</del></p>
+        }
+        <p class="price">{{ productService.finalPrice(product) | currency:'USD' }}</p>
+        @if (product.isAvailable) { <p class="available">Available</p> }
+        @else { <p class="unavailable">Out of Stock</p> }
+        <div class="actions">
+          <a class="btn" [routerLink]="['/products', product.id]">View Details</a>
+          <button class="btn" [disabled]="!product.isAvailable" (click)="cart.add(product)">Add to Cart</button>
+        </div>
+      </div>
+    } @empty { <p>No products available.</p> }
+  </div>
+}

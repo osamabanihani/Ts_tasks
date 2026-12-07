@@ -1,0 +1,30 @@
+@if (loading()) { <p class="notice">Loading product...</p> }
+@else if (error()) { <p class="notice unavailable">{{ error() }}</p> <p class="notice"><a class="btn" routerLink="/products">Back to Products</a></p> }
+@else {
+@if (product(); as item) {
+  <div class="details">
+    <img [src]="item.image" [alt]="item.name">
+    <h1>{{ item.name | titlecase }}</h1>
+    <p>{{ item.description }}</p>
+    <p>Brand: {{ item.brand || 'Unknown' }}</p>
+    <p>Category: {{ item.category | titlecase }}</p>
+    <p>Rating: {{ item.rating | number:'1.1-2' }} / 5</p>
+    <p>Original Price: {{ item.price | currency:'USD' }}</p>
+    @if (item.discount > 0) { <p>Discount: {{ item.discount / 100 | percent:'1.0-2' }}</p> }
+    <p class="price">Final Price: {{ productService.finalPrice(item) | currency:'USD' }}</p>
+    <p>Stock: {{ item.stock }}</p>
+    @if (item.isAvailable) { <p class="available">Available</p> }
+    @else { <p class="unavailable">Out of Stock</p> }
+    <h3>Specifications</h3>
+    @if (item.sku) { <p>SKU: {{ item.sku }}</p> }
+    @if (item.weight !== undefined) { <p>Weight: {{ item.weight }}</p> }
+    @if (item.dimensions; as d) { <p>Dimensions: {{ d.width }} × {{ d.height }} × {{ d.depth }}</p> }
+    @if (!item.sku && item.weight === undefined && !item.dimensions) { <p>No specifications available.</p> }
+    <div class="actions">
+      <button class="btn" [disabled]="!item.isAvailable" (click)="cart.add(item)">Add to Cart</button>
+      <a class="btn" routerLink="/products">Back to Products</a>
+      <a class="btn" routerLink="/cart">View Cart</a>
+    </div>
+  </div>
+}
+}

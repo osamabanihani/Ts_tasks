@@ -1,0 +1,8 @@
+.management { max-width: 1200px; }
+td img { width: 65px; height: 65px; object-fit: contain; }
+.row-actions { min-width: 145px; }
+.row-actions .btn { display: block; width: 100%; margin: 5px 0; padding: 8px; }
+.delete { background: #b91c1c; }
+.edit-form { max-width: 600px; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-top: 3px solid orange; border-radius: 8px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form-actions { margin-top: 15px; }
